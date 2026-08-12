@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#08090a">
+<title>بازی دست نویس من · Siavash</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="topbar">
+  <div class="clock" aria-label="ساعت و تاریخ"><strong id="clockTime">۰۰:۰۰</strong><small id="clockDate">۰۰۰۰/۰۰/۰۰</small></div>
+  <button class="menu-button" id="menuButton" type="button" aria-label="تغییر تم"><span class="menu-bars"><i></i><i></i><i></i></span></button>
+</div>
+<div class="ambient a"></div><div class="ambient b"></div>
+<main class="page internal-page"><section class="game-card">
+  <header class="game-head"><h1>بازی دست نویس من ✦</h1><p>۲۰ ثانیه وقت داری؛ ببین چند امتیاز می‌گیری.</p></header>
+  <div class="stats"><div>امتیاز<strong id="score">0</strong></div><div>زمان<strong id="time">20</strong></div></div>
+  <div class="arena" id="arena"><button id="target" aria-label="هدف"></button></div>
+  <div class="message" id="message">برای شروع، دکمه پایین را بزن</div>
+  <button class="start-button" id="startButton">شروع بازی</button>
+</section></main>
+<div class="theme-sheet" id="themeSheet" aria-hidden="true"><div class="theme-panel"><div class="theme-head"><strong>ظاهر سایت</strong><small>بین Day و Night انتخاب کن</small></div><div class="theme-options"><button class="theme-option" data-theme="light" type="button"><div class="theme-preview light"><div class="preview-ui"><div class="preview-pill"></div><div class="preview-pill small"></div></div></div><div class="theme-label">Day</div></button><button class="theme-option" data-theme="dark" type="button"><div class="theme-preview dark"><div class="preview-ui"><div class="preview-pill"></div><div class="preview-pill small"></div></div></div><div class="theme-label">Night</div></button></div><button class="glass theme-close" type="button" onclick="document.getElementById('menuButton').click()">بستن</button></div></div>
+<script src="script.js"></script>
+<script src="internal-nav.js"></script>
+<script>
+const arena=document.getElementById('arena'),target=document.getElementById('target'),scoreElement=document.getElementById('score'),timeElement=document.getElementById('time'),message=document.getElementById('message'),startButton=document.getElementById('startButton');
+let score=0,time=20,gameRunning=false,timer;
+function moveTarget(){const maxX=arena.clientWidth-target.offsetWidth,maxY=arena.clientHeight-target.offsetHeight;target.style.left=Math.random()*maxX+'px';target.style.top=Math.random()*maxY+'px';target.style.transform='scale(1)'}
+function startGame(){score=0;time=20;scoreElement.textContent=score;timeElement.textContent=time;gameRunning=true;message.textContent='بزن روش!';startButton.textContent='بازی در حال اجرا...';startButton.disabled=true;moveTarget();clearInterval(timer);timer=setInterval(()=>{time--;timeElement.textContent=time;if(time<=0)endGame()},1000)}
+function endGame(){clearInterval(timer);gameRunning=false;target.style.left='50%';target.style.top='50%';target.style.transform='translate(-50%,-50%)';message.textContent='بازی تموم شد! امتیاز شما: '+score;startButton.textContent='دوباره بازی کن';startButton.disabled=false}
+target.addEventListener('click',()=>{if(!gameRunning)return;score++;scoreElement.textContent=score;target.style.transform='scale(.8)';setTimeout(()=>{if(gameRunning)moveTarget()},90)});startButton.addEventListener('click',startGame);moveTarget();
+[...document.querySelectorAll('.start-button')].forEach(el=>el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');el.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%')}));
+</script>
+</body></html>

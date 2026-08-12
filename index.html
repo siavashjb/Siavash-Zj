@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08090a"><title>Siavash</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="topbar">
+  <div class="clock" aria-label="ساعت و تاریخ"><strong id="clockTime">۰۰:۰۰</strong><small id="clockDate">۰۰۰۰/۰۰/۰۰</small></div>
+  <button class="menu-button" id="menuButton" type="button" aria-label="تغییر تم"><span class="menu-bars"><i></i><i></i><i></i></span></button>
+</div>
+<main class="page"><section class="shell">
+  <header class="profile">
+    <div class="photo"><img src="profile.jpg" alt="Siavash"></div>
+    <div class="identity"><h1>Siavash</h1><p class="handle">@Siavashzj</p><p class="bio">اسم من سیاوشه<br>نه کار خاصی نمیکنم<br>فقط <span class="age" id="age">18</span></p></div>
+  </header>
+  <nav class="links" aria-label="لینک‌ها">
+    <button class="link social" data-social="telegram" type="button"><span class="link-icon">✈️</span><span class="link-copy"><strong>Telegram</strong><small>@Siavashzj</small></span><span class="link-arrow">↗</span></button>
+    <button class="link social" data-social="instagram" type="button"><span class="link-icon">◎</span><span class="link-copy"><strong>Instagram</strong><small>@siavash._.jb</small></span><span class="link-arrow">↗</span></button>
+    <button class="link social" data-social="discord" type="button"><span class="link-icon">◉</span><span class="link-copy"><strong>Discord</strong><small>happybud</small></span><span class="link-arrow">↗</span></button>
+    <a class="link" href="song.html"><span class="link-icon">♫</span><span class="link-copy"><strong>آهنگ 😎</strong><small>Reza Pishro — Ghabrestoone Hiphop</small></span><span class="link-arrow">↗</span></a>
+    <a class="link" href="game.html"><span class="link-icon">✦</span><span class="link-copy"><strong>بازی دست نویس من</strong><small>یه بازی کوچیک و ساده</small></span><span class="link-arrow">↗</span></a>
+  </nav>
+  <footer>© <span id="year"></span> Siavash</footer>
+</section></main>
+
+<div class="modal" id="socialModal" aria-hidden="true">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="glass modal-close" id="modalClose" type="button" aria-label="بستن">×</button>
+    <div class="modal-icon" id="modalIcon">✈️</div>
+    <h2 id="modalTitle">راه ارتباطی</h2>
+    <p id="modalText">شناسه را بردار و با یک لمس وارد صفحه شو.</p>
+    <div class="handle-box" id="modalHandle">@Siavashzj</div>
+    <div class="modal-actions"><button class="glass action-pill" id="copyHandle" type="button">کپی شناسه</button><button class="glass action-pill" id="visitHandle" type="button">رفتن به صفحه</button></div>
+  </div>
+</div>
+
+<div class="theme-sheet" id="themeSheet" aria-hidden="true">
+  <div class="theme-panel">
+    <div class="theme-head"><strong>ظاهر سایت</strong><small>بین Day و Night انتخاب کن</small></div>
+    <div class="theme-options">
+      <button class="theme-option" data-theme="light" type="button"><div class="theme-preview light"><div class="preview-ui"><div class="preview-pill"></div><div class="preview-pill small"></div></div></div><div class="theme-label">Day</div></button>
+      <button class="theme-option" data-theme="dark" type="button"><div class="theme-preview dark"><div class="preview-ui"><div class="preview-pill"></div><div class="preview-pill small"></div></div></div><div class="theme-label">Night</div></button>
+    </div>
+    <button class="glass theme-close" type="button" onclick="document.getElementById('menuButton').click()">بستن</button>
+  </div>
+</div>
+<script src="script.js"></script>
+</body></html>
